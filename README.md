@@ -26,6 +26,7 @@ Support for other Linux environments is planned.
 
 - A Proxmox VE host reachable from the computer running the app.
 - Windows or Linux. Ubuntu on WSL can use the Linux instructions below; make sure the WSL environment can reach your Proxmox host and VPN.
+- Android is supported via Termux. See [Privvycee Android Setup](./Privvycee%20Android%20Setup.md).
 
 ## Production
 
@@ -113,7 +114,7 @@ If you are using a virtual environment, activate it first:
 cd <Path to project>\Privvy_Cee_TUI
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -e ".[dev]"
 ```
 
 ### Linux
@@ -126,8 +127,7 @@ If you are using a virtual environment, activate it first:
 ```bash
 python3.10 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install keyring # for os keyring
+pip install -e ".[dev]"
 ```
 
 #### Debian

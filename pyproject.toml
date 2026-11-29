@@ -9,8 +9,10 @@ dependencies = [
     "textual",
     "requests",
     "tomli-w",
-    "keyring",
-    "pydantic",
+    "keyring; sys_platform != 'linux'",
+    "keyring[secret-service]; sys_platform == 'linux'",
+    "pydantic<2; sys_platform == 'android'",
+    "pydantic>=2; sys_platform != 'android'",
     "platformdirs",
     "python-dotenv",
     "tomli; python_version < '3.11'",
@@ -18,6 +20,10 @@ dependencies = [
 
 [project.scripts]
 homelab = "src.app:main"
+
+[project.optional-dependencies]
+build = ["pyinstaller"]
+dev = ["textual-dev"]
 
 [tool.setuptools.packages.find]
 include = ["src*"]
