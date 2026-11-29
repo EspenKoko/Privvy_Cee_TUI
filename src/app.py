@@ -4,7 +4,6 @@ from src.screens.dashboard import DashboardScreen
 from src.services.configuration import ConfigManager
 from src.screens.welcome import WelcomeScreen
 from src.screens.settings import SettingsScreen
-# from src.screens.login import LoginScreen
 
 class HomelabApp(App):
     """Main application."""
@@ -16,7 +15,6 @@ class HomelabApp(App):
     BINDINGS = [
         Binding("q", "quit", "Quit"),
         Binding("d", "dashboard", "Dashboard"),
-        # Binding("t", "open_test", "Login"),
         Binding("r", "refresh", "Refresh"),
         Binding("?", "help", "Help"),
         Binding("ctrl+s", "open_settings", "Settings", tooltip="Shows Server config"),

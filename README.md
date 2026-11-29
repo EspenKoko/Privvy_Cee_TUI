@@ -26,7 +26,7 @@ Support for other Linux environments is planned.
 
 - A Proxmox VE host reachable from the computer running the app.
 - Windows or Linux. Ubuntu on WSL can use the Linux instructions below; make sure the WSL environment can reach your Proxmox host and VPN.
-- Android is supported via Termux. See [Privvycee Android Setup](./Privvycee%20Android%20Setup.md).
+- Android is supported via Termux. See [Android Setup](./Android%20Setup.md).
 
 ## Production
 

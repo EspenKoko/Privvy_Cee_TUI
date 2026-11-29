@@ -30,7 +30,7 @@ cd Privvy_Cee_TUI
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip setuptools
+pip install --upgrade pip setuptools
 ```
 
 ## Install the project
@@ -38,13 +38,13 @@ python -m pip install --upgrade pip setuptools
 The dependencies come from `pyproject.toml`. On Android, the project configuration selects Pydantic 1 because PyPI does not currently provide Android/Termux wheels for Pydantic 2's `pydantic-core` dependency:
 
 ```bash
-python -m pip install --editable .
+pip install --editable .
 ```
 
 ## Run the application
 
 ```bash
-python main.py
+python -m main
 ```
 
 ## Keyring limitations

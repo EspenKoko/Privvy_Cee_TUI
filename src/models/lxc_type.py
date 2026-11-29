@@ -1,10 +1,9 @@
 from __future__ import annotations
 from typing import Optional
-from pydantic import BaseModel, ConfigDict
+from src.models.base import CompatBaseModel, IgnoreExtraModel
 
-class ProxmoxCT(BaseModel):
-    model_config = ConfigDict(extra="ignore")
 
+class ProxmoxCT(IgnoreExtraModel):
     vmid: Optional[int] = None
     name: Optional[str] = None
     status: Optional[str] = None
@@ -38,5 +37,5 @@ class ProxmoxCT(BaseModel):
         return self.name or "-"
 
 
-class LxcListResponse(BaseModel):
+class LxcListResponse(CompatBaseModel):
     data: list[ProxmoxCT]

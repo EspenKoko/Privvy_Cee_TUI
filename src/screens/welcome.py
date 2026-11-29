@@ -10,6 +10,7 @@ from textual.widgets import (
 )
 from textual.app import ComposeResult
 from textual import on
+from textual.events import Resize
 
 from src.screens.setup_wizard import AddHostScreen
 
@@ -28,6 +29,17 @@ class WelcomeScreen(Screen):
             )
             yield Button("Get Started", id="start-btn", variant="success")
         yield Footer()
+
+    def on_mount(self) -> None:
+        self._update_card_width(self.size.width)
+
+    def on_resize(self, event: Resize) -> None:
+        if self.is_mounted:
+            self._update_card_width(event.size.width)
+
+    def _update_card_width(self, screen_width: int) -> None:
+        card = self.query_one("#card", Container)
+        card.set_class(screen_width <= 80, "narrow")
 
     @on(Button.Pressed, "#start-btn")
     def start_setup(self) -> None:
