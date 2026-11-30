@@ -186,7 +186,6 @@ class AddHostWidget(Widget):
             address,
             name,
             is_hypervisor,
-            token_id if is_hypervisor else None,
             pve_api_key if is_hypervisor else None
         )
         

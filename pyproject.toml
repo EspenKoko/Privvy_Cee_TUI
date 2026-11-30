@@ -11,6 +11,7 @@ dependencies = [
     "tomli-w",
     "keyring; sys_platform != 'linux'",
     "keyring[secret-service]; sys_platform == 'linux'",
+    "keyrings.alt; sys_platform == 'android'",
     "pydantic<2; sys_platform == 'android'",
     "pydantic>=2; sys_platform != 'android'",
     "platformdirs",

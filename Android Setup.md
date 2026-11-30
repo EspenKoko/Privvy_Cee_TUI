@@ -41,6 +41,11 @@ The dependencies come from `pyproject.toml`. On Android, the project configurati
 pip install --editable .
 ```
 
+You can confirm the backend that keyring is using (will most likely be plain text)
+```bash
+python -c "import keyring; print(keyring.get_keyring())"
+```
+
 ## Run the application
 
 ```bash
