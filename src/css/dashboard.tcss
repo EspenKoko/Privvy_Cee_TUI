@@ -32,3 +32,30 @@
     width: 100%;
     height: 1fr;
 }
+
+.narrow #host-summary-row {
+    layout: vertical;
+    height: auto;
+}
+
+.narrow #host-panel,
+.narrow #host-panel-details {
+    width: 100%;
+    height: auto;
+    min-height: 10;
+}
+
+.narrow #host-panel #metrics,
+.narrow #host-panel-details #host-details-metrics {
+    height: auto;
+}
+
+.narrow #host-panel-details .labels {
+    width: 7;
+}
+
+.narrow #server-panel-container {
+    max-height: 100%;
+    height: 18;
+    padding: 0;
+}

@@ -48,37 +48,31 @@ class AddHostWidget(Widget):
                     )
                     password_label.display = True
                     yield password_label
+
                     password_input = Input(placeholder="login or ssh password for the host", password=True, id="password")
                     password_input.display = True
                     yield password_input
-                    token_Id_Label = Label(
-                        "Token ID for pve access tickets",
-                        id="token-label",
-                    )
-                    token_Id_Label.display = False
-                    yield token_Id_Label
-                    ssh_key_input = Input(
-                        placeholder="Your token",
-                        id="token_id",
-                    )
-                    ssh_key_input.display = False
-                    yield ssh_key_input
+
                     ssh_key_label = Label(
                         "SSH key path (only if using SSH Key auth)",
                         id="authmethod-label",
                     )
                     ssh_key_label.display = False
                     yield ssh_key_label
+
                     ssh_key_input = Input(
                         placeholder="~/.ssh/id_ed25519",
                         id="ssh_key_path",
                     )
                     ssh_key_input.display = False
                     yield ssh_key_input
+
                     yield Checkbox("Using Hypervisor", id="hypervisorCheck", value=False)
+
                     hypervisor_label = Label("Hypervisor type", id="hypervisor-label")
                     hypervisor_label.display = False
                     yield hypervisor_label
+
                     hypervisor_options = RadioSet(
                         RadioButton("Proxmox", id="proxmox-option"),
                         # RadioButton("Other", id="other-hypervisor-option"),
@@ -86,9 +80,25 @@ class AddHostWidget(Widget):
                     )
                     hypervisor_options.display = False
                     yield hypervisor_options
+
+                    token_Id_Label = Label(
+                        "Token ID for pve access tickets",
+                        id="token-label",
+                    )
+                    token_Id_Label.display = False
+                    yield token_Id_Label
+
+                    token_input = Input(
+                        placeholder="Your token",
+                        id="token_id",
+                    )
+                    token_input.display = False
+                    yield token_input
+                    
                     pve_api_key_label = Label("Proxmox API Key", id="pve_api_key_label")
                     pve_api_key_label.display = False
                     yield pve_api_key_label
+
                     pve_api_key = Input(placeholder="Key obtained from proxmox", id="pve_api_key")
                     pve_api_key.display = False
                     yield pve_api_key

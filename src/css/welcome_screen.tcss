@@ -10,7 +10,8 @@ WelcomeScreen {
 }
 
 #card.narrow {
-    width: 55%;
+    width: 90%;
+    max-width: 64;
 }
 
 #welcome-title {

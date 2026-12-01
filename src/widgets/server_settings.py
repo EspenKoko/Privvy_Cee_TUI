@@ -7,9 +7,9 @@ from textual import on
 
 from src.services.configuration import ConfigManager, ServerConfig
 
-class ServerConfiguration(Horizontal):
+class ServerSettings(Horizontal):
     
-    _css_path = Path(__file__).resolve().parents[1] / "css" / "server_configuration.tcss"
+    _css_path = Path(__file__).resolve().parents[1] / "css" / "server_settings.tcss"
     DEFAULT_CSS = _css_path.read_text(encoding="utf-8")
         
     def compose(self) -> ComposeResult:

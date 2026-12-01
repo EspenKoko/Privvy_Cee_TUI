@@ -98,3 +98,18 @@ AddHostScreen {
 #back-btn {
     margin: 1;
 }
+
+.narrow #add-host-content,
+.narrow #add-server-content,
+.narrow #polling-settings-content {
+    width: 95%;
+    min-width: 0;
+    max-width: 95%;
+    height: 0.5fr;
+}
+
+.narrow #add-host-box,
+.narrow #add-server-box,
+.narrow #settings-box {
+    padding: 0 1 1 1;
+}

@@ -9,6 +9,7 @@ from textual.timer import Timer
 from textual.widgets import (
     Button,
     Label,
+    Static,
 )
 from src.api.pve_api_service import CallProxmox
 from src.services.api_call_paths import ProxmoxApiPaths
@@ -47,6 +48,12 @@ class ServerRow(Horizontal):
         self.slug = slugify(server.name, server.id)
 
     def compose(self) -> ComposeResult:
+        yield Static(
+            self._summary_text(self.server),
+            id=f"summary-{self.slug}",
+            classes="mobile-summary",
+            markup=False,
+        )
         yield Label(self.server.name, classes="col-server")
         yield Label(self.server.type, classes="col-type")
         status_label = Label(self.server.status, id=f"status-{self.slug}", classes="col-status")
@@ -63,6 +70,7 @@ class ServerRow(Horizontal):
     
     def update_server(self, server: ServerInfo) -> None:
         self.server = server
+        self.query_one(f"#summary-{self.slug}", Static).update(self._summary_text(server))
         status = self.query_one(f"#status-{self.slug}", Label)
         status.update(server.status)
         status.styles.color = STATUS_COLOR[server.status]
@@ -70,6 +78,14 @@ class ServerRow(Horizontal):
         self.query_one(f"#mem-{self.slug}", Label).update(f"{server.mem}%")
         self.query_one(f"#total-ram-{self.slug}", Label).update(server.total_ram)
         self.query_one(f"#uptime-{self.slug}", Label).update(server.uptime)
+
+    @staticmethod
+    def _summary_text(server: ServerInfo) -> str:
+        return (
+            f"{server.name} | {server.type} | {server.status}\n"
+            f"CPU {server.cpu:.1f}% | RAM {server.mem}% ({server.total_ram}) | "
+            f"Up {server.uptime}"
+        )
 
 class ServerPanel(VerticalScroll):
     """The 'Servers' tab: a header row plus a ServerRow per server."""
@@ -102,6 +118,11 @@ class ServerPanel(VerticalScroll):
     def on_mount(self) -> None:
         self.update_polling_interval()
         self.refresh_data()
+
+    def set_mobile_layout(self, enabled: bool) -> None:
+        self.set_class(enabled, "narrow")
+        for row in self.query(".row"):
+            row.set_class(enabled, "narrow")
 
     def update_polling_interval(self) -> None:
         config_manager = getattr(self.app, "config_manager", None)
@@ -245,7 +266,9 @@ class ServerPanel(VerticalScroll):
 
         # whatever is left is new
         for server in incoming.values():
-            self.mount(ServerRow(server))
+            row = ServerRow(server)
+            row.set_class(self.has_class("narrow"), "narrow")
+            self.mount(row)
             
         if errors:
             self.notify("\n".join(errors), severity="warning")
