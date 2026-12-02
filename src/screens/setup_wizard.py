@@ -20,7 +20,7 @@ class ResponsiveSetupScreen(Screen):
         self._update_layout(event.size.width)
 
     def _update_layout(self, screen_width: int) -> None:
-        self.set_class(screen_width <= 80, "narrow")
+        self.set_class(screen_width <= 130, "narrow")
 
 
 class AddHostScreen(ResponsiveSetupScreen):

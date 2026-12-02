@@ -34,7 +34,7 @@ class SettingsScreen(Screen):
         self._update_layout(event.size.width)
 
     def _update_layout(self, screen_width: int) -> None:
-        is_narrow = screen_width <= 80
+        is_narrow = screen_width <= 130
         self.set_class(is_narrow, "narrow")
         if self.is_mounted:
             server_settings = self.query_one(ServerSettings)

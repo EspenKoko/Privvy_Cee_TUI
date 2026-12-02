@@ -39,7 +39,7 @@ class WelcomeScreen(Screen):
 
     def _update_card_width(self, screen_width: int) -> None:
         card = self.query_one("#card", Container)
-        card.set_class(screen_width <= 80, "narrow")
+        card.set_class(screen_width <= 130, "narrow")
 
     @on(Button.Pressed, "#start-btn")
     def start_setup(self) -> None:
