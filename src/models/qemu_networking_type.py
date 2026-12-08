@@ -2,12 +2,11 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import Field
+from src.models.base import CompatBaseModel, PopulateByNameModel
 
 
-class NetworkStatistic(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
+class NetworkStatistic(PopulateByNameModel):
     tx_dropped: int = Field(default=0, alias="tx-dropped")
     rx_dropped: int = Field(default=0, alias="rx-dropped")
     tx_packets: int = Field(default=0, alias="tx-packets")
@@ -18,27 +17,23 @@ class NetworkStatistic(BaseModel):
     rx_bytes: int = Field(default=0, alias="rx-bytes")
 
 
-class IPAddress(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
+class IPAddress(PopulateByNameModel):
     ip_address: str = Field(alias="ip-address")
     prefix: int
     ip_address_type: str = Field(alias="ip-address-type")
 
 
-class NetworkInterface(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
+class NetworkInterface(PopulateByNameModel):
     name: str
     hardware_address: Optional[str] = Field(default=None, alias="hardware-address")
     statistics: Optional[NetworkStatistic] = None
     ip_addresses: list[IPAddress] = Field(default_factory=list, alias="ip-addresses")
 
 
-class QemuNetworkData(BaseModel):
+class QemuNetworkData(CompatBaseModel):
     result: list[NetworkInterface] = Field(default_factory=list)
 
 
-class QemuNetworkResponse(BaseModel):
+class QemuNetworkResponse(CompatBaseModel):
     data: QemuNetworkData
 

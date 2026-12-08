@@ -2,18 +2,18 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import Field
+from src.models.base import CompatBaseModel, PopulateByNameModel
 
 
-class ServerConfig(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
+class ServerConfig(PopulateByNameModel):
     name: str
     address: str
     port: int = 22
     username: str = "root"
     auth_method: str = "password"  # "password" or "ssh_key"
     ssh_key_path: Optional[str] = None
+    token_id: str | None = None
     is_hypervisor: bool = False
     # NOTE: no password or api key field here on purpose — that lives in keyring only.
 
@@ -58,19 +58,20 @@ class ServerConfig(BaseModel):
             "username": data.get("username", "root"),
             "auth_method": data.get("auth_method", "password"),
             "ssh_key_path": data.get("ssh_key_path"),
+            "token_id": data.get("token_id", data.get("token_Id")),
             "is_hypervisor": bool(is_hypervisor),
         }
         return cls(**payload)
 
 
-class AppSettings(BaseModel):
+class AppSettings(CompatBaseModel):
     polling_rate_seconds: int = 5
     polling: bool = True
     theme: str = "textual-dark"
     log_level: str = "INFO"
 
 
-class AppConfig(BaseModel):
+class AppConfig(CompatBaseModel):
     hosts: list[ServerConfig] = Field(default_factory=list)
     servers: list[ServerConfig] = Field(default_factory=list)
     settings: AppSettings = Field(default_factory=AppSettings)

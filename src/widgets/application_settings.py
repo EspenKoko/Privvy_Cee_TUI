@@ -22,6 +22,7 @@ class ConfirmDeleteDataScreen(ModalScreen[Optional[bool]]):
 
     #delete-confirmation {
         width: 60;
+        max-width: 90%;
         height: auto;
         padding: 1 2;
         border: thick $error;

@@ -3,21 +3,28 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "homelab"
+name = "privvycee"
 version = "0.1.0"
 dependencies = [
     "textual",
     "requests",
     "tomli-w",
-    "keyring",
-    "pydantic",
+    "keyring; sys_platform != 'linux'",
+    "keyring[secret-service]; sys_platform == 'linux'",
+    "keyrings.alt; sys_platform == 'android'",
+    "pydantic<2; sys_platform == 'android'",
+    "pydantic>=2; sys_platform != 'android'",
     "platformdirs",
     "python-dotenv",
     "tomli; python_version < '3.11'",
 ]
 
 [project.scripts]
-homelab = "src.app:main"
+privvyceedev = "src.app:main"
+
+[project.optional-dependencies]
+build = ["pyinstaller"]
+dev = ["textual-dev"]
 
 [tool.setuptools.packages.find]
 include = ["src*"]

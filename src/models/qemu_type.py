@@ -1,11 +1,9 @@
 from __future__ import annotations
 from typing import Optional
-from pydantic import BaseModel, ConfigDict
+from src.models.base import PopulateByNameModel
 
 
-class ProxmoxVM(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
+class ProxmoxVM(PopulateByNameModel):
     vmid: int
     name: str
     status: str

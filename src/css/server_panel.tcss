@@ -32,3 +32,48 @@
     padding: 0 1;
     height: auto;
 }
+
+.mobile-summary {
+    display: none;
+}
+
+.header-row.narrow {
+    display: none;
+}
+
+.row.narrow {
+    layout: vertical;
+    height: auto;
+    border: round $accent;
+    margin: 1 0;
+    padding: 0 1;
+}
+
+.row.narrow .mobile-summary {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 1 0;
+}
+
+.row.narrow .col-server,
+.row.narrow .col-type,
+.row.narrow .col-status,
+.row.narrow .col-cpu,
+.row.narrow .col-memusage,
+.row.narrow .col-memtotal,
+.row.narrow .col-uptime {
+    display: none;
+}
+
+.row.narrow .col-actions {
+    layout: vertical;
+    width: 100%;
+    height: auto;
+}
+
+.row.narrow .row-btn {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 1 0;
+}

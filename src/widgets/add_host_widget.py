@@ -48,25 +48,31 @@ class AddHostWidget(Widget):
                     )
                     password_label.display = True
                     yield password_label
+
                     password_input = Input(placeholder="login or ssh password for the host", password=True, id="password")
                     password_input.display = True
                     yield password_input
+
                     ssh_key_label = Label(
                         "SSH key path (only if using SSH Key auth)",
                         id="authmethod-label",
                     )
                     ssh_key_label.display = False
                     yield ssh_key_label
+
                     ssh_key_input = Input(
                         placeholder="~/.ssh/id_ed25519",
                         id="ssh_key_path",
                     )
                     ssh_key_input.display = False
                     yield ssh_key_input
+
                     yield Checkbox("Using Hypervisor", id="hypervisorCheck", value=False)
+
                     hypervisor_label = Label("Hypervisor type", id="hypervisor-label")
                     hypervisor_label.display = False
                     yield hypervisor_label
+
                     hypervisor_options = RadioSet(
                         RadioButton("Proxmox", id="proxmox-option"),
                         # RadioButton("Other", id="other-hypervisor-option"),
@@ -74,9 +80,25 @@ class AddHostWidget(Widget):
                     )
                     hypervisor_options.display = False
                     yield hypervisor_options
+
+                    token_Id_Label = Label(
+                        "Token ID for pve access tickets",
+                        id="token-label",
+                    )
+                    token_Id_Label.display = False
+                    yield token_Id_Label
+
+                    token_input = Input(
+                        placeholder="Your token",
+                        id="token_id",
+                    )
+                    token_input.display = False
+                    yield token_input
+                    
                     pve_api_key_label = Label("Proxmox API Key", id="pve_api_key_label")
                     pve_api_key_label.display = False
                     yield pve_api_key_label
+
                     pve_api_key = Input(placeholder="Key obtained from proxmox", id="pve_api_key")
                     pve_api_key.display = False
                     yield pve_api_key
@@ -89,22 +111,26 @@ class AddHostWidget(Widget):
         radio_set = self.query_one("#hypervisor-options", RadioSet)
         radio_set.display = event.value
         pressed_button = radio_set.pressed_button
-        show_api_key = (
+        show_pve_options = (
             event.value
             and pressed_button is not None
             and pressed_button.id == "proxmox-option"
         )
-        self.query_one("#pve_api_key_label", Label).display = show_api_key
-        self.query_one("#pve_api_key", Input).display = show_api_key
+        self.query_one("#token-label", Label).display = show_pve_options
+        self.query_one("#token_id", Input).display = show_pve_options
+        self.query_one("#pve_api_key_label", Label).display = show_pve_options
+        self.query_one("#pve_api_key", Input).display = show_pve_options
         
     @on(RadioSet.Changed, "#hypervisor-options")
     def check_proxmox_options(self, event: RadioSet.Changed) -> None:
-        show_api_key = (
+        show_pve_options = (
             self.query_one("#hypervisorCheck", Checkbox).value
             and event.pressed.id == "proxmox-option"
         )
-        self.query_one("#pve_api_key_label", Label).display = show_api_key
-        self.query_one("#pve_api_key", Input).display = show_api_key
+        self.query_one("#token-label", Label).display = show_pve_options
+        self.query_one("#token_id", Input).display = show_pve_options
+        self.query_one("#pve_api_key_label", Label).display = show_pve_options
+        self.query_one("#pve_api_key", Input).display = show_pve_options
         
     @on(Select.Changed, "#auth_method")
     def toggle_auth_method_options(self, event: Select.Changed) -> None:
@@ -126,6 +152,7 @@ class AddHostWidget(Widget):
         password = self.query_one("#password", Input).value
         ssh_key_path = self.query_one("#ssh_key_path", Input).value.strip() or None
         is_hypervisor = self.query_one("#hypervisorCheck", Checkbox).value
+        token_id = self.query_one("#token_id", Input).value.strip() or None
         pve_api_key = self.query_one("#pve_api_key", Input).value.strip() or None
         selected_button = self.query_one("#hypervisor-options", RadioSet).pressed_button
         hypervisor_type = selected_button.id if selected_button is not None else None
@@ -157,6 +184,7 @@ class AddHostWidget(Widget):
             username=username,
             auth_method=auth_method,
             ssh_key_path=ssh_key_path,
+            token_id=token_id,
             is_hypervisor=is_hypervisor,
         )
         self.query_one("#add-btn", Button).disabled = True
@@ -239,7 +267,7 @@ class AddHostWidget(Widget):
 
         cfg_mgr.add_server(server, password=password)
         self.notify(f"Added '{name}' ({server.address})")
-        for input_id in ("#name", "#address", "#username", "#password", "#ssh_key_path", "#pve_api_key"):
+        for input_id in ("#name", "#address", "#username", "#password", "#ssh_key_path", "#token_id", "#pve_api_key"):
             self.query_one(input_id, Input).value = ""
         self.query_one("#port", Input).value = "22"
 

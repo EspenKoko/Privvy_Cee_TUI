@@ -55,7 +55,7 @@ class CallProxmox:
             host = conf.hosts[0].address
 
         user_realm = conf.hosts[0].username
-        token_id = "Homelab-Token"
+        token_id = conf.hosts[0].token_id
         secret = cfg.get_pve_api_key()
         if not secret:
             raise RuntimeError("No Proxmox API key is configured in the keyring")
