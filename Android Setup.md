@@ -4,7 +4,7 @@ Install [Termux from GitHub](https://github.com/termux/termux-app), not from the
 
 ## Install dependencies
 
-In the Termux terminal:
+Open Termux and update its package index and installed packages:
 
 ```bash
 pkg update && pkg upgrade -y
@@ -52,15 +52,48 @@ python -c "import keyring; print(keyring.get_keyring())"
 python -m main
 ```
 
+`privvyceedev` is registered by the `[project.scripts]` entry in `pyproject.toml`.
+Installing with `pip install --editable .` creates that command inside the
+project's `.venv/bin` directory. It works from any directory while the virtual
+environment is activated:
+
+```sh
+source "$HOME/Privvy_Cee_TUI/.venv/bin/activate"
+cd ~
+privvyceedev
+```
+
+To run it from any directory without activating the environment each time, add
+the virtual environment's `bin` directory to Termux's Bash `PATH`:
+
+```sh
+printf '\nexport PATH="$HOME/Privvy_Cee_TUI/.venv/bin:$PATH"\n' >> ~/.bashrc
+source ~/.bashrc
+```
+
+If you cloned the repository somewhere other than `~/Privvy_Cee_TUI`, replace
+that path with the actual checkout path. Then test from outside the repository:
+
+```sh
+cd ~
+command -v privvyceedev # Should return the path
+```
+
+Run from anywhere
+
+```bash
+privvyceedev
+```
+
 ## Keyring limitations
 
 Termux does not provide the Windows Credential Manager or a desktop Linux Secret Service by default. The Python `keyring` package may therefore have no usable Android backend.
 
-The application has some credential fallback behavior, but keyring-backed credential storage may not be secure or reliable on Android until a compatible backend is configured.
+The application has some credential fallback behaviour due to the use of the `keyrings.alt` package, but keyring-backed credential storage may not be secure or reliable on Android until a compatible backend is configured.
 
 ## Troubleshooting
 
-- **Keyboard behavior:** Android keyboards such as Gboard may behave differently in a terminal. Textual TUI shortcuts can also depend on the keyboard and Termux terminal settings.
+- **Keyboard behaviour:** Android keyboards such as Gboard may behave differently in a terminal. Textual TUI shortcuts can also depend on the keyboard and Termux terminal settings.
 - **Color or rendering issues:** Install the terminal library if needed:
 
   ```bash
